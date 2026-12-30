@@ -2,12 +2,12 @@
 
 Kiwi Init's page. It says one thing, that Kiwi Init makes software to order, in Portuguese and English. It is static files in `site/`, served by a Cloudflare Worker at kiwiinit.com.
 
-The page is one object: a kiwi slice lit from behind, made of about 28,000 cells. Scrolling moves the same cells into apps and sites, then an automation, then connected systems, and back into the slice.
+The page is one object: software seen as three layers, which are the screens people use, the work that runs by itself and the systems underneath. Scrolling turns one layer at a time to face you, then stacks them back together.
 
 ## Files
 
 - `site/index.html`, `site/styles.css`: the page.
-- `site/kiwi.js`: the slice and the drawings it turns into. Plain WebGL2, no libraries, no build step. `slice()`, `screens()`, `automation()` and `systems()` are the four shapes.
+- `site/scene.js`: the layers and what is drawn on them. Plain WebGL2, no libraries, no build step. `screens()`, `automation()` and `systems()` are the three layers.
 - `site/app.js`: the two languages. All the words are in `WORDS` at the top; the Portuguese is also written in `index.html`, so change both. The language comes from `?lang=pt` or `?lang=en`, then the last choice, then the browser.
 - `site/poster.jpg`: shown where WebGL isn't available. `site/og.jpg`: the picture in link previews.
 - `site/404.html`: what any other path shows.
