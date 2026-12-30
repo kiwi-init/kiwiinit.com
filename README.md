@@ -1,49 +1,32 @@
 # kiwiinit.com
 
-Kiwi Init's page: free software, optimism and computers, and the two things we make, Channels and Interlinked, each with its Homebrew line. It is static files in `site/`, served by a Cloudflare Worker that does nothing but serve them, at kiwiinit.com.
+Kiwi Init's page. It says one thing, that Kiwi Init makes software to order, in Portuguese and English. It is static files in `site/`, served by a Cloudflare Worker at kiwiinit.com.
 
-The style is Channels' site (`site/` in [kiwi-init/channels](https://github.com/kiwi-init/channels)): OLED black, Paper Mono for headings and labels, SF Pro for body text, the same colour tokens, copy boxes and spectrum sheen.
+The page is one object: a kiwi slice lit from behind, made of about 28,000 cells. Scrolling moves the same cells into apps and sites, then an automation, then connected systems, and back into the slice.
 
 ## Files
 
-- `site/index.html`, `site/styles.css`, `site/app.js`: the page, hand-written, no build step. `app.js` only runs the copy buttons. It is a file of its own so the CSP can stay `script-src 'self'`.
+- `site/index.html`, `site/styles.css`: the page.
+- `site/kiwi.js`: the slice and the drawings it turns into. Plain WebGL2, no libraries, no build step. `slice()`, `screens()`, `automation()` and `systems()` are the four shapes.
+- `site/app.js`: the two languages. All the words are in `WORDS` at the top; the Portuguese is also written in `index.html`, so change both. The language comes from `?lang=pt` or `?lang=en`, then the last choice, then the browser.
+- `site/poster.jpg`: shown where WebGL isn't available. `site/og.jpg`: the picture in link previews.
 - `site/404.html`: what any other path shows.
-- `site/_headers`: the security headers (the same CSP as Channels' site).
-- `site/media/channels.svg`, `site/media/interlinked.svg`: the app icons, from `site/icon.svg` in kiwi-init/channels and `script/app-icon/icon.svg` in kiwi-init/interlinked. Interlinked's copy has its viewBox cropped to the icon's square, so both are full-bleed and show their art at the same size.
-- `site/icon.svg`: the tab icon, a placeholder until Kiwi Init has a mark of its own.
-- `site/fonts/`: Paper Mono (`PaperMono.woff2`, SIL OFL 1.1 in `PaperMono-OFL.txt`), as on Channels' site.
-- `wrangler.jsonc`: the Worker: static assets from `site/`, `404-page` for unknown paths, and kiwiinit.com as its custom domain.
+- `site/_headers`: the security headers. The CSP allows only files from this site, so there are no inline scripts or styles.
+- `site/fonts/`: Mona Sans and Paper Mono, both SIL OFL 1.1.
+- `wrangler.jsonc`: the Worker: static assets from `site/`, with kiwiinit.com as its custom domain.
 
 ## Look at it locally
 
 ```sh
-npx wrangler@4 dev
+python3 -m http.server -d site 8787
 ```
 
-That serves it at http://localhost:8787 with the headers applied. Without Node, `python3 -m http.server -d site 8787` shows the same page without the headers.
+Then open http://localhost:8787. `npx wrangler@4 dev` does the same with the headers applied.
 
-## Put it on kiwiinit.com
+## Publish
 
-This needs the Cloudflare account that owns kiwiinit.com, so it is a person's job, done once:
+```sh
+npx wrangler@4 deploy
+```
 
-1. Log wrangler in to that account. It opens the browser:
-
-   ```sh
-   npx wrangler@4 login
-   ```
-
-2. Turn off today's redirect. In the Cloudflare dashboard, open kiwiinit.com, then Rules, and delete or turn off the redirect that sends kiwiinit.com elsewhere (look under Redirect Rules, Page Rules and Bulk Redirects). Redirects run before Workers, so the page can't show while one is on.
-
-3. If kiwiinit.com has an apex DNS record (A, AAAA or CNAME on `kiwiinit.com`) that only existed for the redirect, delete it. A Worker's custom domain needs the name free, and the deploy creates its own record.
-
-4. From this folder, deploy:
-
-   ```sh
-   npx wrangler@4 deploy
-   ```
-
-   It uploads `site/` and attaches kiwiinit.com to the Worker.
-
-5. Open https://kiwiinit.com.
-
-After that, every change ships with `npx wrangler@4 deploy` again. `www.kiwiinit.com` isn't set up. To serve it too, add `{ "pattern": "www.kiwiinit.com", "custom_domain": true }` to `routes` in `wrangler.jsonc`.
+This needs a login to the Cloudflare account that owns kiwiinit.com (`npx wrangler@4 login`).

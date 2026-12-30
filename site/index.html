@@ -1,80 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
-    <title>Kiwi Init</title>
-    <meta name="description" content="Kiwi Init: free software, optimism and computers. Channels and Interlinked." />
+    <title>Kiwi Init | Software sob medida</title>
+    <meta name="description" content="Software feito para o seu jeito de trabalhar. Apps, sites, automações e sistemas, sob encomenda." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kiwiinit.com/" />
+    <meta property="og:title" content="Kiwi Init | Software sob medida" />
+    <meta property="og:description" content="Software feito para o seu jeito de trabalhar." />
+    <meta property="og:image" content="https://kiwiinit.com/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://kiwiinit.com/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/PaperMono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <canvas id="kiwi" aria-hidden="true"></canvas>
+
     <header class="top">
       <a class="brand" href="/">Kiwi Init</a>
-      <a class="gh" href="https://github.com/kiwi-init" aria-label="Kiwi Init on GitHub" title="Kiwi Init on GitHub">
-        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
-      </a>
+      <nav>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="talk" href="#contact" data-i18n="talk">Fale com a gente</a>
+      </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <h1>Free software, optimism and computers.</h1>
-      </section>
-
-      <section class="products" aria-label="What we make">
-        <article class="product" aria-labelledby="channels-title">
-          <img class="logo" src="/media/channels.svg" width="96" height="96" alt="" />
-          <h2 id="channels-title">Channels</h2>
-          <p class="what">End-to-end encrypted channels for your AI agents and humans.</p>
-          <p class="needs">Apple silicon, macOS 12 or later</p>
-          <div class="copybox">
-            <pre id="brew-channels">brew install --cask kiwi-init/tap/channels</pre>
-            <button class="copy" type="button" data-copy="brew-channels">copy</button>
-          </div>
-          <p class="fallback">No Homebrew? <a href="https://github.com/kiwi-init/channels/releases/latest">Download the app</a></p>
-          <p class="links">
-            <a class="button" href="https://channels.kiwiinit.com">Website</a>
-            <a class="button quiet" href="https://github.com/kiwi-init/channels">Source Code</a>
-          </p>
-        </article>
-
-        <article class="product" aria-labelledby="interlinked-title">
-          <img class="logo" src="/media/interlinked.svg" width="96" height="96" alt="" />
-          <h2 id="interlinked-title">Interlinked</h2>
-          <p class="what">A different type of browser for a different type of world.</p>
-          <p class="needs">macOS 26 or later</p>
-          <div class="copybox">
-            <pre id="brew-interlinked">brew install --cask kiwi-init/tap/interlinked</pre>
-            <button class="copy" type="button" data-copy="brew-interlinked">copy</button>
-          </div>
-          <p class="fallback">No Homebrew? <a href="https://github.com/kiwi-init/interlinked-releases/releases/latest">Download the app</a></p>
-          <p class="links">
-            <a class="button" href="https://interlinked.kiwiinit.com">Website</a>
-            <a class="button quiet" href="https://github.com/kiwi-init/interlinked">Source Code</a>
-          </p>
-        </article>
-      </section>
-
-      <section class="cli" aria-labelledby="cli-title">
-        <p id="cli-title">Channels' CLI on its own, for an agent's computer</p>
-        <div class="copybox">
-          <pre id="brew-kiwi">brew install kiwi-init/tap/kiwi</pre>
-          <button class="copy" type="button" data-copy="brew-kiwi">copy</button>
+      <section class="panel hero">
+        <div class="words">
+          <h1 data-i18n="hero">Software feito para o seu jeito de trabalhar.</h1>
+          <p data-i18n="heroSub">Apps, sites, automações e sistemas, feitos sob encomenda.</p>
         </div>
+      </section>
+
+      <section class="panel">
+        <div class="words">
+          <h2 data-i18n="apps">Apps e sites</h2>
+          <p data-i18n="appsSub">As telas que seus clientes e sua equipe usam todo dia.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="words">
+          <h2 data-i18n="auto">Automação</h2>
+          <p data-i18n="autoSub">O trabalho que alguém repete todo dia passa a se fazer sozinho.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="words">
+          <h2 data-i18n="systems">Sistemas integrados</h2>
+          <p data-i18n="systemsSub">Suas ferramentas trabalhando com os mesmos dados, e com IA onde ela ajuda de verdade.</p>
+        </div>
+      </section>
+
+      <section class="panel contact" id="contact">
+        <div class="words">
+          <h2 data-i18n="contact">Conte o que você precisa.</h2>
+          <p class="actions">
+            <a class="primary" href="mailto:jonatas@kiwiinit.com" data-i18n="write">Mandar um e-mail</a>
+            <a class="secondary" href="https://www.linkedin.com/in/jonatas-walker-filho-1540831a4/" rel="noopener">LinkedIn</a>
+          </p>
+          <p class="address">jonatas@kiwiinit.com</p>
+        </div>
+        <footer>Kiwi Init</footer>
       </section>
     </main>
 
-    <footer>
-      <p>Kiwi Init</p>
-      <p>
-        <a href="https://github.com/kiwi-init">GitHub</a>
-        <a href="https://github.com/kiwi-init/homebrew-tap">Homebrew tap</a>
-      </p>
-    </footer>
-
-    <script src="/app.js"></script>
+    <script src="/kiwi.js" defer></script>
+    <script src="/app.js" defer></script>
   </body>
 </html>
